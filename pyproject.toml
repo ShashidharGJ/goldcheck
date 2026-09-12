@@ -1,0 +1,57 @@
+[project]
+name = "goldcheck"
+version = "0.1.0"
+description = "Regression tests for LLM apps: run a YAML gold set against your function, get accuracy, cost and latency, and fail the PR when a change makes things worse."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Shashidhar G J" }]
+keywords = ["llm", "evals", "evaluation", "testing", "regression-testing", "gold-set", "ci", "prompt-engineering", "rag", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Framework :: Pytest",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/ShashidharGJ/goldcheck"
+Issues = "https://github.com/ShashidharGJ/goldcheck/issues"
+Changelog = "https://github.com/ShashidharGJ/goldcheck/blob/main/CHANGELOG.md"
+"Grew out of" = "https://github.com/ShashidharGJ/bigquery-agent"
+
+[project.scripts]
+goldcheck = "goldcheck.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/goldcheck"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".goldcheck", ".github", "uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B905"]
