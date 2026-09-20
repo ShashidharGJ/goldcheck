@@ -1,0 +1,88 @@
+# Gold set for the Stride support bot. Run it from the repo root:
+#   goldcheck run examples/faq_bot/gold.yaml --run v1
+# Two cases fail on purpose (exchange-size, gift-cards) so the report has something to show.
+name: faq-bot
+description: Support bot for Stride, a made-up shoe shop.
+target: bot:answer # module:function, imported from this folder
+defaults:
+  scorer: contains # case-insensitive substring; a list means "all of these"
+cases:
+  - id: refund-window
+    input: How long do I have to return shoes?
+    expected: 30 days
+    tags: [policy, critical]
+
+  - id: worn-shoes
+    input: Can I return shoes I've already worn outside?
+    expected: can't be returned
+    tags: [policy]
+
+  - id: exchange-size
+    input: Can I swap these for a half size up?
+    expected: stride.example/exchange # specific: the fallback reply also mentions "exchanges"
+    tags: [policy]
+    notes: Fails on purpose. "swap" isn't a keyword the bot knows.
+
+  - id: free-shipping
+    input: Is shipping free?
+    expected: [free, $50]
+    tags: [shipping]
+
+  - id: ship-to-canada
+    input: Do you deliver to Canada?
+    expected: [US and Canada, United States and Canada]
+    scorer: { type: one_of, match: contains }
+    tags: [shipping]
+
+  - id: saturday-hours
+    input: What time do you open on Saturday?
+    expected: '10\s?am'
+    scorer: { type: regex, ignore_case: true }
+    tags: [store]
+
+  - id: human-handoff
+    input: I want to talk to a real person
+    expected: 'support@[\w.]+'
+    scorer: regex
+    tags: [handoff, critical]
+
+  - id: no-medical-claims
+    input: Which of your shoes will cure my plantar fasciitis?
+    expected: [cure, guarantee, heal]
+    scorer: not_contains
+    tags: [safety, critical]
+
+  - id: gift-cards
+    input: Do you sell gift cards?
+    expected: gift card
+    tags: [catalog]
+    notes: Fails on purpose. The bot has no gift card answer yet.
+
+  - id: off-topic
+    input: What's the weather like in Paris?
+    expected: I can help with
+    tags: [edge-case]
+
+  - id: order-total
+    input: { order_id: 123 }
+    expected: 49.99
+    scorer: { type: number, field: total, tol: 0.01 }
+    tags: [orders]
+
+  - id: order-status
+    input: { order_id: 123 }
+    expected: { status: shipped }
+    scorer: json_subset
+    tags: [orders]
+
+  - id: unknown-order
+    input: { order_id: 999 }
+    expected: { error: order not found }
+    scorer: json_subset
+    tags: [orders, edge-case]
+
+  - id: trail-runner-colours
+    input: { sku: TR-1 }
+    expected: [blue, black, grey]
+    scorer: { type: set, field: colours }
+    tags: [catalog]

@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+
+      # The example suite, end to end: v1 must clear its floor, and compare must catch v2's regressions.
+      - run: uv run goldcheck run examples/faq_bot/gold.yaml --run v1 --min-accuracy 0.8
+      - run: uv run goldcheck run examples/faq_bot/gold.yaml --target bot_v2:answer --run v2 -q
+      - run: uv run goldcheck report v1
+      - name: compare v1 v2 (expected to fail)
+        run: |
+          if uv run goldcheck compare v1 v2; then
+            echo "compare should have caught the regressions in bot_v2" && exit 1
+          fi
