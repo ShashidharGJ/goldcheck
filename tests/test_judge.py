@@ -148,7 +148,7 @@ def test_suite_judge_block_and_api_key_env(api, write, monkeypatch):
         "s.yaml",
         """
         name: judged
-        judge: {model: llama-3.3-70b-versatile, base_url: "https://api.groq.com/openai/v1/", api_key_env: MY_GROQ_KEY}
+        judge: {model: openai/gpt-oss-120b, base_url: "https://api.groq.com/openai/v1/", api_key_env: MY_GROQ_KEY}
         cases:
           - id: open-ended
             input: Describe the return policy
@@ -161,7 +161,7 @@ def test_suite_judge_block_and_api_key_env(api, write, monkeypatch):
     call = api.calls[0]
     assert call["url"] == "https://api.groq.com/openai/v1/chat/completions"
     assert call["headers"]["Authorization"] == "Bearer groq-key"
-    assert call["body"]["model"] == "llama-3.3-70b-versatile"
+    assert call["body"]["model"] == "openai/gpt-oss-120b"
     assert call["body"]["response_format"] == {"type": "json_object"}
 
 

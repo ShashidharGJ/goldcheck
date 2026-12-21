@@ -11,9 +11,9 @@ Or run this file: `python examples/groq_bot/llm_bot.py`. Without a key it explai
 Environment:
   LLM_API_KEY or GROQ_API_KEY   the key
   LLM_BASE_URL                  default https://api.groq.com/openai/v1 (OpenAI, Together, vLLM, Ollama all work)
-  LLM_MODEL                     default llama-3.3-70b-versatile
+  LLM_MODEL                     default openai/gpt-oss-120b
   PRICE_IN_PER_M, PRICE_OUT_PER_M  USD per million input/output tokens, for the cost lines. The defaults are
-                                Groq's listed paid-tier price for llama-3.3-70b-versatile when this was written;
+                                Groq's listed price for openai/gpt-oss-120b in December 2026;
                                 check your provider's pricing page. The free tier costs nothing.
 """
 
@@ -30,9 +30,9 @@ sys.path.insert(0, str(HERE.parent / "faq_bot"))
 import bot as kb  # noqa: E402  (the keyword bot: its FAQ answers become the LLM's facts)
 
 BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
-MODEL = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile")
-PRICE_IN = float(os.environ.get("PRICE_IN_PER_M", "0.59"))
-PRICE_OUT = float(os.environ.get("PRICE_OUT_PER_M", "0.79"))
+MODEL = os.environ.get("LLM_MODEL", "openai/gpt-oss-120b")
+PRICE_IN = float(os.environ.get("PRICE_IN_PER_M", "0.33"))
+PRICE_OUT = float(os.environ.get("PRICE_OUT_PER_M", "0.71"))
 
 SYSTEM = (
     "You are the support assistant for Stride, a small shoe shop. Answer in one or two sentences, using only "

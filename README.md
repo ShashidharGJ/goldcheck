@@ -310,7 +310,7 @@ For open-ended answers where no rule fits, an LLM grades the output. goldcheck c
 
 ```yaml
 judge:                                     # suite-wide judge settings
-  model: llama-3.3-70b-versatile
+  model: openai/gpt-oss-120b
   base_url: https://api.groq.com/openai/v1
   api_key_env: GROQ_API_KEY                # the env var that holds the key; keys never go in the file
 cases:
